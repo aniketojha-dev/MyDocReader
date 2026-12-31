@@ -1,10 +1,9 @@
 /// <reference lib="webworker" />
 import { env, pipeline, type FeatureExtractionPipeline } from "@xenova/transformers";
+import { EMBEDDING_MODEL, EMBEDDING_OPTIONS } from "@/lib/retrievalConfig";
 
 // Always fetch the model from the Hugging Face CDN; it is cached by the browser.
 env.allowLocalModels = false;
-
-const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
 
 type Incoming =
   | { id: number; type: "load" }
@@ -14,7 +13,7 @@ let extractorPromise: Promise<FeatureExtractionPipeline> | null = null;
 
 function getExtractor(): Promise<FeatureExtractionPipeline> {
   if (!extractorPromise) {
-    extractorPromise = pipeline("feature-extraction", MODEL_ID, {
+    extractorPromise = pipeline("feature-extraction", EMBEDDING_MODEL, {
       progress_callback: (p: { status: string; loaded?: number; total?: number; file?: string }) => {
         if (p.status === "progress" && p.total) {
           self.postMessage({ type: "progress", file: p.file, loaded: p.loaded, total: p.total });
@@ -37,7 +36,7 @@ self.onmessage = async (event: MessageEvent<Incoming>) => {
       self.postMessage({ id: msg.id, type: "ready" });
       return;
     }
-    const output = await extractor(msg.texts, { pooling: "mean", normalize: true });
+    const output = await extractor(msg.texts, EMBEDDING_OPTIONS);
     const dim = output.dims[output.dims.length - 1];
     const data = output.data as Float32Array;
     const vectors: number[][] = [];

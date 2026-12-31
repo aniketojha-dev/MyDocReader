@@ -1,4 +1,7 @@
 import type { DocumentChunk, ScoredChunk } from "@/types";
+import { MIN_RELEVANCE } from "./retrievalConfig";
+
+export { MIN_RELEVANCE };
 
 export function cosineSimilarity(a: number[], b: number[]): number {
   if (a.length !== b.length) throw new Error("Vectors must have the same length");
@@ -13,9 +16,6 @@ export function cosineSimilarity(a: number[], b: number[]): number {
   const magnitude = Math.sqrt(normA) * Math.sqrt(normB);
   return magnitude === 0 ? 0 : dot / magnitude;
 }
-
-/** Passages below this similarity are noise for MiniLM and are not sent. */
-export const MIN_RELEVANCE = 0.2;
 
 export class InMemoryVectorStore {
   private chunks: DocumentChunk[] = [];

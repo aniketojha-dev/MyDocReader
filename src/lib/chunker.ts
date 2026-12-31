@@ -1,5 +1,6 @@
 import type { DocumentChunk } from "@/types";
 import { generateId } from "./utils";
+import { CHUNK_MAX_CHARS, CHUNK_OVERLAP_CHARS } from "./retrievalConfig";
 
 export interface PageText {
   /** 1-based page number, or 0 when the format has no pages (DOCX, TXT). */
@@ -132,8 +133,8 @@ export function chunkDocument(
   doc: { documentId: string; fileName: string },
   options: ChunkOptions = {}
 ): DocumentChunk[] {
-  const maxChars = options.maxChars ?? 900;
-  const overlapChars = Math.min(options.overlapChars ?? 150, Math.floor(maxChars / 3));
+  const maxChars = options.maxChars ?? CHUNK_MAX_CHARS;
+  const overlapChars = Math.min(options.overlapChars ?? CHUNK_OVERLAP_CHARS, Math.floor(maxChars / 3));
   const chunks: DocumentChunk[] = [];
 
   const push = (text: string, block: Block) => {

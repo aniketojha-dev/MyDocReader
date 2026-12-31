@@ -1,0 +1,31 @@
+Sleep Timing and Memory Consolidation in Undergraduate Students
+
+Abstract
+
+We examined whether the timing of sleep after learning affects how well students remember new vocabulary. Eighty-four undergraduates learned 60 Swahili-English word pairs and were tested 24 hours later. Students who slept within three hours of learning recalled 18 percent more word pairs than students whose sleep was delayed by more than ten hours, even though total sleep time did not differ between groups. The results suggest that early sleep protects newly learned material from interference.
+
+Introduction
+
+Sleep is known to support memory consolidation, the process by which fragile new memories become stable. Most previous studies compared sleep against wakefulness, so it is less clear whether the delay between learning and sleep matters when everyone eventually sleeps a full night. This question has practical value for students, who often study late in the evening but also attend lectures during the day.
+<<<page>>>
+Methods
+
+Participants were 84 students aged 18 to 24 (52 women, 32 men) recruited from introductory psychology courses. None reported a diagnosed sleep disorder, and all received course credit for taking part. The study was approved by the university ethics committee.
+
+Participants were randomly assigned to an immediate-sleep group, who learned the word pairs at 21:00, or a delayed-sleep group, who learned them at 09:00. Sleep was measured at home for two nights with wrist-worn actigraphy devices. Recall was tested 24 hours after learning with a cued-recall test, in which the English word was shown and participants typed the Swahili translation.
+
+Results
+
+The immediate-sleep group recalled an average of 41.2 word pairs, compared with 34.9 in the delayed-sleep group, a statistically significant difference (p = 0.003). Total sleep time averaged 7.1 hours in both groups. Caffeine intake and self-reported study time did not explain the difference.
+<<<page>>>
+Discussion
+
+Our findings are consistent with the idea that sleep shields new memories from interference by daytime experiences. Learning shortly before sleep may therefore be a useful strategy for material that needs to be memorised word for word.
+
+Limitations
+
+The sample came from a single university and was relatively small, which limits how far the results generalise. Because the groups learned at different times of day, circadian effects on attention during learning cannot be ruled out completely. Actigraphy also estimates sleep less precisely than laboratory polysomnography.
+
+Future Work
+
+Future studies should test a wider age range, measure sleep stages in a laboratory, and examine whether the benefit lasts beyond one week.

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "eval": "vite-node --config vitest.config.ts eval/run.ts",
     "check": "npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {

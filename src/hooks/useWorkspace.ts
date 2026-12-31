@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { ApiErrorBody, ChatMessage, ScoredChunk, StoredDocument } from "@/types";
 import { chunkDocument } from "@/lib/chunker";
+import { embeddingText, TOP_K } from "@/lib/retrievalConfig";
 import { extractDocument, ExtractionError, validateFile } from "@/lib/documentProcessor";
 import { embedBatch, embedQuery, loadModel, onModelProgress } from "@/lib/embeddings";
 import { DEFAULT_MODEL, isAllowedModel } from "@/lib/models";
@@ -26,7 +27,6 @@ export interface UploadTask {
 
 const CHAT_KEY = "mdr_chat";
 const MODEL_KEY = "mdr_model";
-const TOP_K = 5;
 
 function loadChat(): ChatMessage[] {
   try {
@@ -140,9 +140,8 @@ export function useWorkspace() {
         const documentId = generateId();
         const chunks = chunkDocument(extracted.pages, { documentId, fileName: file.name });
         updateTask(task.id, { stage: "indexing", progress: 0 });
-        // The section name gives the embedder useful context for short passages.
         const vectors = await embedBatch(
-          chunks.map((c) => `${c.metadata.section}: ${c.text}`),
+          chunks.map(embeddingText),
           (done, total) => updateTask(task.id, { progress: done / total })
         );
         chunks.forEach((c, i) => (c.embedding = vectors[i]));

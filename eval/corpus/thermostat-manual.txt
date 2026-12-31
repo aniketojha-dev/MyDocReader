@@ -1,0 +1,37 @@
+AeroTherm T3 Smart Thermostat User Manual
+
+What Is in the Box
+
+The box contains the AeroTherm T3 display unit, a wall plate, four screws with wall anchors, wire labels, a trim plate to cover old paint marks, and this manual. Two AA batteries are pre-installed as backup power.
+
+Before You Install
+
+Turn off power to your heating and cooling system at the breaker before removing your old thermostat. The T3 works with most 24-volt systems, including gas furnaces, heat pumps and central air conditioning. It is not compatible with high-voltage electric baseboard heaters (120 V or 240 V); connecting one can damage the unit and is a fire risk.
+
+The T3 needs a common wire (C wire) for continuous power. If your system has no C wire, install the Power Adapter Kit included with the Pro edition, or the batteries will drain within a few weeks.
+<<<page>>>
+Installation
+
+Take a photo of your old wiring before disconnecting anything, then label each wire with the matching sticker. Mount the wall plate using the built-in bubble level, connect the labelled wires to the terminals with the same letters, and press the display onto the plate until it clicks. Restore power at the breaker; the screen should light up within ten seconds.
+
+Connecting to Wi-Fi
+
+Open the AeroHome app, tap Add Device and scan the QR code on the back of the display. The T3 supports 2.4 GHz Wi-Fi networks only; 5 GHz networks will not appear in the list. If the connection fails, move your router closer or temporarily disable band steering on the router.
+
+Schedules and Eco Mode
+
+You can create up to six temperature periods per day in the app. Eco Mode lowers the heating setpoint by 3 °C and raises the cooling setpoint by 3 °C while nobody is home, using your phone's location to detect when the house is empty. Most households save between 8 and 12 percent on energy bills with Eco Mode enabled.
+<<<page>>>
+Troubleshooting
+
+Error E1 means the temperature sensor has failed; contact support for a replacement. Error E2 indicates the unit is not receiving power from the C wire; check the wiring and the breaker. Error E4 means the Wi-Fi password was rejected; re-enter it in the app.
+
+If the display is frozen, press and hold the side button for 10 seconds to restart the unit. Restarting keeps your schedules and settings. To return the T3 to factory settings, hold the side button for 30 seconds until the screen turns orange; this erases all schedules and disconnects the unit from your account.
+
+Battery Backup
+
+The backup batteries keep the clock and schedules running during a power cut for up to 72 hours, but the heating and cooling system will not run without mains power. A low-battery icon appears when the batteries should be replaced.
+
+Warranty and Support
+
+The AeroTherm T3 is covered by a limited warranty of two years from the date of purchase, extended to five years if you register the device in the app within 60 days. The warranty does not cover damage from incorrect wiring or use with incompatible systems. Support is available by chat in the app from 8:00 to 22:00, seven days a week.
