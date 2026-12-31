@@ -1,133 +1,174 @@
-import { ChunkMetadata, DocumentChunk } from "@/types";
+import type { DocumentChunk } from "@/types";
 import { generateId } from "./utils";
 
-interface ChunkInput {
+export interface PageText {
+  /** 1-based page number, or 0 when the format has no pages (DOCX, TXT). */
+  pageNumber: number;
+  /** Paragraphs separated by blank lines, lines by single newlines. */
   text: string;
-  fileName: string;
-  documentTitle: string;
 }
 
-export class SemanticChunker {
-  private readonly maxChunkSize: number;
-  private readonly overlapSize: number;
+export interface ChunkOptions {
+  /**
+   * Target maximum characters per chunk. all-MiniLM-L6-v2 reads at most
+   * 256 word-piece tokens (~1,000 characters of English), so chunks stay
+   * comfortably below that or the tail would be invisible to the embedder.
+   */
+  maxChars?: number;
+  /** Characters of trailing context repeated at the start of the next chunk. */
+  overlapChars?: number;
+}
 
-  constructor(maxChunkSize = 1000, overlapSize = 100) {
-    this.maxChunkSize = maxChunkSize;
-    this.overlapSize = overlapSize;
-  }
+const DEFAULT_SECTION = "General";
 
-  chunk(input: ChunkInput): DocumentChunk[] {
-    const sections = this.splitIntoSections(input.text);
-    const chunks: DocumentChunk[] = [];
-    let pageCounter = 1;
-    let paragraphCounter = 1;
+/** A line that looks like a heading: short, no sentence ending, title-ish. */
+export function isHeading(line: string): boolean {
+  const t = line.trim();
+  if (t.length < 3 || t.length > 80) return false;
+  if (/[.,;:!?]$/.test(t)) return false;
+  if (!/[A-Za-z]/.test(t)) return false;
+  const words = t.split(/\s+/);
+  if (words.length > 10) return false;
+  // "1.", "2.3", "IV." numbered headings
+  if (/^(\d+(\.\d+)*|[IVXLC]+)[.)]?\s+\S/.test(t)) return true;
+  // ALL CAPS
+  if (t === t.toUpperCase()) return true;
+  // Title Case: most words start upper-case
+  const capitalised = words.filter((w) => /^[A-Z]/.test(w)).length;
+  return capitalised / words.length >= 0.6 && /^[A-Z]/.test(t);
+}
 
-    for (const section of sections) {
-      const sectionChunks = this.splitSectionIntoChunks(section.text);
-      const sectionName = section.heading || "General";
+/** Splits text into sentences, keeping the terminating punctuation. */
+export function splitSentences(text: string): string[] {
+  const matches = text.match(/[^.!?]+(?:[.!?]+["')\]]*|$)\s*/g);
+  return (matches ?? [text]).map((s) => s.trim()).filter(Boolean);
+}
 
-      for (const chunkText of sectionChunks) {
-        if (!chunkText.trim()) continue;
-
-        const metadata: ChunkMetadata = {
-          fileName: input.fileName,
-          documentTitle: input.documentTitle,
-          section: sectionName,
-          pageNumber: this.detectPageNumber(section.text, chunkText, pageCounter),
-          paragraphIndex: paragraphCounter++,
-        };
-
-        chunks.push({
-          id: generateId(),
-          text: chunkText.trim(),
-          embedding: [],
-          metadata,
-        });
-      }
+/** Breaks any piece longer than max into word-boundary slices. */
+function hardWrap(piece: string, max: number): string[] {
+  if (piece.length <= max) return [piece];
+  const out: string[] = [];
+  let current = "";
+  for (const word of piece.split(/\s+/)) {
+    if (current && current.length + word.length + 1 > max) {
+      out.push(current);
+      current = "";
     }
-
-    return chunks;
-  }
-
-  private splitIntoSections(text: string): { heading: string; text: string }[] {
-    const lines = text.split("\n");
-    const sections: { heading: string; text: string }[] = [];
-    let currentHeading = "General";
-    let currentText: string[] = [];
-
-    for (const line of lines) {
-      const trimmed = line.trim();
-      const pageMatch = trimmed.match(/^\[Page (\d+)\]/i);
-
-      if (pageMatch) {
-        if (currentText.length > 0) {
-          sections.push({ heading: currentHeading, text: currentText.join("\n") });
-          currentText = [];
-        }
-        currentText.push(trimmed);
-        continue;
-      }
-
-      if (
-        trimmed.length > 0 &&
-        trimmed.length < 100 &&
-        /^[A-Z][A-Za-z\s\-:]+$/.test(trimmed) &&
-        !trimmed.endsWith(".")
-      ) {
-        if (currentText.length > 0) {
-          sections.push({ heading: currentHeading, text: currentText.join("\n") });
-          currentText = [];
-        }
-        currentHeading = trimmed;
-      } else {
-        currentText.push(trimmed);
-      }
+    // A single "word" longer than max (e.g. a URL) is cut as-is.
+    if (word.length > max) {
+      for (let i = 0; i < word.length; i += max) out.push(word.slice(i, i + max));
+      continue;
     }
-
-    if (currentText.length > 0) {
-      sections.push({ heading: currentHeading, text: currentText.join("\n") });
-    }
-
-    return sections;
+    current = current ? `${current} ${word}` : word;
   }
+  if (current) out.push(current);
+  return out;
+}
 
-  private splitSectionIntoChunks(text: string): string[] {
-    const paragraphs = text.split(/\n\s*\n/);
-    const chunks: string[] = [];
-    let currentChunk = "";
+/** Returns the trailing sentences of text that fit inside budget. */
+function tailOverlap(text: string, budget: number): string {
+  if (budget <= 0) return "";
+  const sentences = splitSentences(text);
+  let tail = "";
+  for (let i = sentences.length - 1; i >= 0; i--) {
+    const candidate = tail ? `${sentences[i]} ${tail}` : sentences[i];
+    if (candidate.length > budget) break;
+    tail = candidate;
+  }
+  return tail;
+}
+
+interface Block {
+  section: string;
+  pageNumber: number;
+  units: string[];
+}
+
+function toBlocks(pages: PageText[], maxChars: number): Block[] {
+  const blocks: Block[] = [];
+  let section = DEFAULT_SECTION;
+
+  for (const page of pages) {
+    let block: Block = { section, pageNumber: page.pageNumber, units: [] };
+    const paragraphs = page.text
+      .split(/\n\s*\n/)
+      .map((p) => p.replace(/[ \t]+/g, " ").trim())
+      .filter(Boolean);
 
     for (const paragraph of paragraphs) {
-      const trimmed = paragraph.trim();
-      if (!trimmed) continue;
-
-      if (currentChunk.length + trimmed.length > this.maxChunkSize && currentChunk) {
-        chunks.push(currentChunk);
-        currentChunk = trimmed.slice(0, this.overlapSize);
+      const lines = paragraph.split("\n").map((l) => l.trim()).filter(Boolean);
+      // A heading starts a new block; the paragraph body (if any) follows it.
+      if (isHeading(lines[0])) {
+        if (block.units.length) blocks.push(block);
+        section = lines[0];
+        block = { section, pageNumber: page.pageNumber, units: [] };
+        lines.shift();
+        if (!lines.length) continue;
+      }
+      const body = lines.join(" ");
+      if (body.length <= maxChars) {
+        block.units.push(body);
       } else {
-        currentChunk += (currentChunk ? "\n\n" : "") + trimmed;
+        for (const sentence of splitSentences(body)) {
+          block.units.push(...hardWrap(sentence, maxChars));
+        }
       }
     }
+    if (block.units.length) blocks.push(block);
+  }
+  return blocks;
+}
 
-    if (currentChunk.trim()) {
-      chunks.push(currentChunk.trim());
+/**
+ * Splits extracted document text into retrieval chunks.
+ *
+ * - Chunks never cross a page or section boundary, so citations stay exact.
+ * - No text is dropped: every paragraph lands in at least one chunk.
+ * - Consecutive chunks of a block share up to `overlapChars` of trailing
+ *   sentences so an answer that straddles a boundary is still retrievable.
+ */
+export function chunkDocument(
+  pages: PageText[],
+  doc: { documentId: string; fileName: string },
+  options: ChunkOptions = {}
+): DocumentChunk[] {
+  const maxChars = options.maxChars ?? 900;
+  const overlapChars = Math.min(options.overlapChars ?? 150, Math.floor(maxChars / 3));
+  const chunks: DocumentChunk[] = [];
+
+  const push = (text: string, block: Block) => {
+    chunks.push({
+      id: generateId(),
+      text,
+      embedding: [],
+      metadata: {
+        documentId: doc.documentId,
+        fileName: doc.fileName,
+        section: block.section,
+        pageNumber: block.pageNumber,
+        chunkIndex: chunks.length + 1,
+      },
+    });
+  };
+
+  for (const block of toBlocks(pages, maxChars)) {
+    let current = "";
+    let hasNew = false;
+    for (const unit of block.units) {
+      const joined = current ? `${current}\n\n${unit}` : unit;
+      if (joined.length <= maxChars) {
+        current = joined;
+        hasNew = true;
+        continue;
+      }
+      if (hasNew) push(current, block);
+      // Shrink the overlap to whatever still fits next to the new unit.
+      const overlap = tailOverlap(current, Math.min(overlapChars, maxChars - unit.length - 2));
+      current = overlap ? `${overlap}\n\n${unit}` : unit;
+      hasNew = true;
     }
-
-    return chunks;
+    if (hasNew && current) push(current, block);
   }
 
-  private detectPageNumber(
-    sectionText: string,
-    chunkText: string,
-    defaultPage: number
-  ): number {
-    const pageMatch = chunkText.match(/\[Page (\d+)\]/i);
-    if (pageMatch) {
-      return parseInt(pageMatch[1], 10);
-    }
-    const sectionPageMatch = sectionText.match(/\[Page (\d+)\]/i);
-    if (sectionPageMatch) {
-      return parseInt(sectionPageMatch[1], 10);
-    }
-    return defaultPage;
-  }
+  return chunks;
 }

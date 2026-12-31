@@ -1,11 +1,11 @@
 import type { Config } from "tailwindcss";
-import typography from "@tailwindcss/typography";
 
+/**
+ * Design tokens. The palette is the original MyDocReader warm cream + slate
+ * + bronze; `ink` text shades are tuned to meet WCAG AA contrast on cream.
+ */
 const config: Config = {
-  content: [
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
@@ -13,6 +13,13 @@ const config: Config = {
           DEFAULT: "#f5f0eb",
           surface: "#faf7f3",
           muted: "#f0ece6",
+          line: "#e5ded7",
+          shadow: "#ddd4ca",
+        },
+        ink: {
+          strong: "#3d3833", // headings (11.0:1 on cream)
+          DEFAULT: "#5c5650", // body (6.6:1)
+          muted: "#6f6761", // secondary text (4.9:1)
         },
         primary: {
           50: "#f2f4f6",
@@ -25,7 +32,6 @@ const config: Config = {
           700: "#4d5969",
           800: "#434c59",
           900: "#3b424d",
-          950: "#272c34",
         },
         accent: {
           50: "#faf5f0",
@@ -36,52 +42,51 @@ const config: Config = {
           500: "#b88152",
           600: "#a96d43",
           700: "#8d5839",
-          800: "#734933",
-          900: "#5f3e2e",
-          950: "#331f16",
         },
+        success: { bg: "#e8f0e6", line: "#cfdfcb", fg: "#4f7a4a" },
+        danger: { bg: "#f7e7e4", line: "#ebc9c3", fg: "#a5524a" },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
-      animation: {
-        "fade-in": "fadeIn 0.5s ease-out",
-        "fade-up": "fadeUp 0.6s ease-out",
-        "slide-in-right": "slideInRight 0.3s ease-out",
-        "scale-in": "scaleIn 0.3s ease-out",
-        shimmer: "shimmer 2s infinite",
+      fontSize: {
+        caption: ["0.75rem", { lineHeight: "1rem" }], // 12
+        secondary: ["0.8125rem", { lineHeight: "1.25rem" }], // 13
+        body: ["0.9375rem", { lineHeight: "1.6rem" }], // 15
+      },
+      borderRadius: {
+        "4xl": "2rem",
+      },
+      boxShadow: {
+        // Neumorphic depth: light from the top-left.
+        "neu-sm": "3px 3px 6px rgba(170,154,138,.30), -3px -3px 6px rgba(255,255,255,.85)",
+        neu: "6px 6px 14px rgba(170,154,138,.32), -6px -6px 14px rgba(255,255,255,.9)",
+        "neu-lg": "12px 12px 28px rgba(170,154,138,.30), -10px -10px 24px rgba(255,255,255,.9)",
+        "neu-inset":
+          "inset 3px 3px 7px rgba(170,154,138,.30), inset -3px -3px 7px rgba(255,255,255,.85)",
+        // Glass panels
+        glass: "0 8px 32px rgba(77,89,105,.10), inset 0 1px 0 rgba(255,255,255,.6)",
       },
       keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(8px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        slideInRight: {
-          "0%": { opacity: "0", transform: "translateX(20px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        scaleIn: {
-          "0%": { opacity: "0", transform: "scale(0.95)" },
-          "100%": { opacity: "1", transform: "scale(1)" },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
-        },
+        "fade-in": { "0%": { opacity: "0" }, "100%": { opacity: "1" } },
+        "slide-in-left": { "0%": { transform: "translateX(-100%)" }, "100%": { transform: "translateX(0)" } },
+        "slide-in-right": { "0%": { transform: "translateX(100%)" }, "100%": { transform: "translateX(0)" } },
+        pulseDot: { "0%,80%,100%": { opacity: ".25" }, "40%": { opacity: "1" } },
       },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      animation: {
+        "fade-up": "fade-up .35s ease-out both",
+        "fade-in": "fade-in .2s ease-out both",
+        "slide-in-left": "slide-in-left .25s ease-out both",
+        "slide-in-right": "slide-in-right .25s ease-out both",
+        "pulse-dot": "pulseDot 1.2s infinite ease-in-out",
       },
     },
   },
-  plugins: [typography],
+  plugins: [],
 };
 
 export default config;

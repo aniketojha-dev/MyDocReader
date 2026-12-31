@@ -1,165 +1,142 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight, FileSearch, MessageSquareText, ShieldCheck, UploadCloud } from "lucide-react";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { LogoMark } from "@/components/brand/Logo";
+import { Button } from "@/components/ui/button";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { FileText, Search, Sparkles, Shield, ArrowRight } from "lucide-react";
-import { ChatInterface } from "@/components/chat/ChatInterface";
-
-const features = [
+const STEPS = [
   {
-    icon: FileText,
-    title: "Upload Documents",
-    description: "Upload PDF, DOCX, or TXT files and extract content instantly.",
+    icon: UploadCloud,
+    title: "Upload",
+    text: "Add PDF, Word or text files. They are read and indexed inside your browser.",
   },
   {
-    icon: Search,
-    title: "Ask Questions",
-    description: "Ask questions about your documents using natural language.",
+    icon: MessageSquareText,
+    title: "Ask",
+    text: "Ask questions in plain language, such as “What is the notice period?”",
   },
   {
-    icon: Sparkles,
-    title: "Get Answers",
-    description: "Receive context-aware answers powered by Retrieval-Augmented Generation.",
-  },
-  {
-    icon: Shield,
-    title: "Private & Secure",
-    description: "All document processing remains secure and reliable.",
+    icon: FileSearch,
+    title: "Verify",
+    text: "Each answer cites numbered passages with the file, page and section, so you can check them.",
   },
 ];
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, delay, ease: "easeOut" },
-});
-
-const stagger = {
-  animate: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
-};
-
-export default function Home() {
-  const [showChat, setShowChat] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (showChat) {
-    return <ChatInterface onBack={() => setShowChat(false)} />;
-  }
-
+export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex flex-col">
-      {/* Header */}
-      <motion.header
-        initial={{ y: -20, opacity: 0 }}
-        animate={mounted ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="sticky top-0 z-50 bg-[#faf7f3]/80 backdrop-blur-xl border-b border-[#e5ded7]"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 shadow-lg shadow-primary-200/30">
-                <FileText className="h-5 w-5 text-white" />
-              </div>
-              <span className="text-lg font-bold text-[#3d3833]">
-                MyDocReader
-              </span>
-              <span className="text-[#e5ded7] hidden sm:inline">|</span>
-              <span className="text-sm text-[#9c9590] hidden sm:inline">
-                Built By Aniket Ojha
-              </span>
-            </div>
-          </div>
-        </div>
-      </motion.header>
+    <div className="flex min-h-dvh flex-col">
+      <SiteHeader />
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12">
-        <div className="mx-auto max-w-5xl w-full">
-          {/* Hero */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={mounted ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-6xl sm:text-7xl md:text-8xl font-bold text-[#3d3833]">
-              WELCOME
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#6b6560] font-medium">
-              Your Document Assistant To Help You
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-6">
+        {/* Hero */}
+        <section className="grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-16">
+          <div className="animate-fade-up">
+            <p className="neu-sm inline-flex items-center gap-2 rounded-full px-3 py-1 text-caption font-medium text-ink-muted">
+              <ShieldCheck className="h-3.5 w-3.5 text-success-fg" />
+              Free · No sign-up · Runs in your browser
             </p>
-          </motion.div>
+            <h1 className="mt-5 text-[2rem] font-bold leading-[1.15] tracking-tight sm:text-[2.75rem]">
+              Answers from your documents,{" "}
+              <span className="bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+                with the sources to prove it.
+              </span>
+            </h1>
+            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink">
+              Upload a contract, report or paper and ask anything about it. MyDocReader finds the
+              relevant passages and writes a short answer that cites each one.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link href="/workspace">
+                  Open workspace <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="secondary">
+                <Link href="#how-it-works">How it works</Link>
+              </Button>
+            </div>
+            <p className="mt-5 text-caption text-ink-muted">PDF, DOCX and TXT, up to 25 MB per file.</p>
+          </div>
 
-          {/* Feature Cards */}
-          <motion.div
-            initial="initial"
-            animate={mounted ? "animate" : {}}
-            variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12"
-          >
-            {features.map((feature) => (
-              <motion.div
-                key={feature.title}
-                variants={fadeUp(0)}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="group rounded-2xl bg-[#faf7f3] border border-[#e5ded7] p-6 shadow-sm hover:shadow-lg hover:shadow-primary-200/20 hover:border-primary-300 transition-all duration-300"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-100 to-accent-100 mb-4 group-hover:from-primary-200 group-hover:to-accent-200 transition-colors duration-300">
-                  <feature.icon className="h-5 w-5 text-primary-600" />
+          <ProductPreview />
+        </section>
+
+        {/* How it works */}
+        <section id="how-it-works" className="scroll-mt-24 pb-14" aria-labelledby="how-title">
+          <h2 id="how-title" className="text-[22px] font-semibold">
+            How it works
+          </h2>
+          <ol className="mt-5 grid gap-5 md:grid-cols-3">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="neu rounded-3xl p-6">
+                <div className="flex items-center gap-3">
+                  <span className="neu-inset flex h-11 w-11 items-center justify-center rounded-2xl text-primary-600">
+                    <step.icon className="h-5 w-5" />
+                  </span>
+                  <span className="text-caption font-semibold uppercase tracking-wider text-accent-600">
+                    Step {i + 1}
+                  </span>
                 </div>
-                <h3 className="text-sm font-semibold text-[#3d3833] mb-1.5">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-[#6b6560] leading-relaxed">
-                  {feature.description}
-                </p>
-              </motion.div>
+                <h3 className="mt-4 text-[17px] font-semibold">{step.title}</h3>
+                <p className="mt-1.5 text-body text-ink">{step.text}</p>
+              </li>
             ))}
-          </motion.div>
-
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={mounted ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="text-center"
-          >
-            <button
-              onClick={() => setShowChat(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary-600 to-accent-500 px-8 py-3.5 text-base font-medium text-white shadow-lg shadow-primary-200/30 hover:shadow-xl hover:shadow-primary-200/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
-            >
-              <FileText className="h-5 w-5" />
-              Get Started
-              <ArrowRight className="h-5 w-5" />
-            </button>
-          </motion.div>
-        </div>
+          </ol>
+        </section>
       </main>
 
-      {/* Footer */}
-      <motion.footer
-        initial={{ opacity: 0 }}
-        animate={mounted ? { opacity: 1 } : {}}
-        transition={{ duration: 0.5, delay: 0.6 }}
-        className="py-6 border-t border-[#e5ded7]"
-      >
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex items-center justify-center gap-4 text-sm text-[#9c9590]">
-            <span>🔒 Private</span>
-            <span className="text-[#e5ded7]">&bull;</span>
-            <span>🛡 Secure</span>
-            <span className="text-[#e5ded7]">&bull;</span>
-            <span>⚡ Fast</span>
-            <span className="text-[#e5ded7]">&bull;</span>
-            <span>✨ Smart</span>
-          </div>
-        </div>
-      </motion.footer>
+      <SiteFooter />
     </div>
+  );
+}
+
+/** Static illustration of the workspace, built from the real design tokens. */
+function ProductPreview() {
+  return (
+    <figure
+      className="glass relative rounded-4xl p-5 animate-fade-up [animation-delay:120ms]"
+      aria-label="Illustration of a cited answer in the workspace"
+    >
+      <div className="flex justify-end">
+        <p className="brand-gradient rounded-2xl rounded-br-md px-4 py-2 text-secondary text-white shadow-neu-sm">
+          What is the termination notice period?
+        </p>
+      </div>
+      <div className="mt-4 flex gap-3">
+        <LogoMark className="h-7 w-7 shrink-0" />
+        <div className="neu-sm flex-1 rounded-2xl rounded-tl-md p-4 text-secondary text-ink">
+          Either party may end the agreement with <strong className="text-ink-strong">30 days’ written notice</strong>
+          <Chip n={1} />. Notice must be sent to the registered address <Chip n={2} />.
+        </div>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {[
+          { n: 1, where: "Page 12 · Termination", match: 84 },
+          { n: 2, where: "Page 14 · Notices", match: 71 },
+        ].map((s) => (
+          <div key={s.n} className="rounded-2xl bg-white/50 p-3">
+            <div className="flex items-center gap-2">
+              <Chip n={s.n} />
+              <span className="truncate text-caption font-medium text-ink-strong">service-agreement.pdf</span>
+            </div>
+            <p className="mt-1 text-caption text-ink-muted">{s.where}</p>
+            <div className="neu-inset mt-2 h-1.5 overflow-hidden rounded-full">
+              <div className="brand-gradient h-full rounded-full" style={{ width: `${s.match}%` }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <figcaption className="sr-only">
+        An example question with an answer that cites two passages from a PDF.
+      </figcaption>
+    </figure>
+  );
+}
+
+function Chip({ n }: { n: number }) {
+  return (
+    <span className="mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-primary-100 px-1 align-[1px] text-caption font-semibold text-primary-700">
+      {n}
+    </span>
   );
 }
