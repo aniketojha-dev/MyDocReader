@@ -13,7 +13,7 @@ export function SiteHeader() {
         <Logo />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Link
-            href="/#about"
+            href="/about"
             className="hidden rounded-lg px-3 py-2 text-[14px] font-medium text-ink hover:text-ink-strong sm:block"
           >
             About
@@ -41,6 +41,9 @@ export function SiteFooter() {
       <div className="flex flex-col items-center justify-between gap-2 text-caption text-ink-muted sm:flex-row">
         <p>© {new Date().getFullYear()} MyDocReader · Built by Aniket Ojha</p>
         <div className="flex gap-4">
+          <Link href="/about" className="hover:text-ink-strong">
+            About
+          </Link>
           <Link href="/privacy" className="hover:text-ink-strong">
             Privacy
           </Link>
