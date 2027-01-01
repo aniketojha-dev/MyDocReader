@@ -8,15 +8,15 @@ const REPO_URL = "https://github.com/aniketojha-dev/MyDocReader";
 /** Header shared by the marketing pages (landing, privacy, 404). */
 export function SiteHeader() {
   return (
-    <header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-6xl">
+    <header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-[1536px] lg:w-[calc(100%-5rem)]">
       <nav className="glass flex h-14 items-center gap-2 rounded-2xl px-3 sm:px-4" aria-label="Main">
         <Logo />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <Link
-            href="/#how-it-works"
+            href="/#about"
             className="hidden rounded-lg px-3 py-2 text-[14px] font-medium text-ink hover:text-ink-strong sm:block"
           >
-            How it works
+            About
           </Link>
           <Link
             href="/privacy"
@@ -37,7 +37,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-full max-w-6xl px-6 py-6">
+    <footer className="mx-auto w-full max-w-[1536px] px-6 py-6 lg:px-10">
       <div className="flex flex-col items-center justify-between gap-2 text-caption text-ink-muted sm:flex-row">
         <p>© {new Date().getFullYear()} MyDocReader · Built by Aniket Ojha</p>
         <div className="flex gap-4">
