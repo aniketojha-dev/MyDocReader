@@ -17,6 +17,9 @@ export const CHUNK_OVERLAP_CHARS = 150;
 /** Passages retrieved per question. */
 export const TOP_K = 5;
 
+/** Passages sent for a whole-document (summary) question; the API accepts up to 6. */
+export const SUMMARY_PASSAGES = 6;
+
 /** Passages below this cosine similarity are treated as noise and not sent. */
 export const MIN_RELEVANCE = 0.2;
 

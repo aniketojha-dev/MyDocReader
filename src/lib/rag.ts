@@ -76,7 +76,7 @@ export function buildCitations(answer: string, scored: ScoredChunk[]): Citation[
       section: chunk.metadata.section,
       pageNumber: chunk.metadata.pageNumber,
       chunkIndex: chunk.metadata.chunkIndex,
-      relevance: Math.round(Math.max(0, Math.min(1, score)) * 100),
+      relevance: Number.isFinite(score) ? Math.round(Math.max(0, Math.min(1, score)) * 100) : null,
       excerpt: chunk.text,
     };
   });

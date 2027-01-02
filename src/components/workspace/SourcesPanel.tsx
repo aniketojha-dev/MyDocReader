@@ -96,12 +96,18 @@ function CitationCard({ citation, highlighted }: { citation: Citation; highlight
       </blockquote>
 
       <div className="mt-2.5 flex items-center justify-between gap-3">
-        <div className="flex flex-1 items-center gap-2" title="How closely this passage matches your question">
-          <div className="neu-inset h-1.5 flex-1 overflow-hidden rounded-full">
-            <div className="brand-gradient h-full rounded-full" style={{ width: `${citation.relevance}%` }} />
+        {citation.relevance === null ? (
+          <span className="text-caption text-ink-muted" title="Picked to cover the whole document for a summary">
+            Picked for the summary
+          </span>
+        ) : (
+          <div className="flex flex-1 items-center gap-2" title="How closely this passage matches your question">
+            <div className="neu-inset h-1.5 flex-1 overflow-hidden rounded-full">
+              <div className="brand-gradient h-full rounded-full" style={{ width: `${citation.relevance}%` }} />
+            </div>
+            <span className="text-caption text-ink-muted">{citation.relevance}% match</span>
           </div>
-          <span className="text-caption text-ink-muted">{citation.relevance}% match</span>
-        </div>
+        )}
         <button
           type="button"
           onClick={() => setExpanded((e) => !e)}

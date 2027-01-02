@@ -36,6 +36,11 @@ export class InMemoryVectorStore {
     this.chunks = [];
   }
 
+  /** Every indexed chunk, for whole-document questions. */
+  all(): readonly DocumentChunk[] {
+    return this.chunks;
+  }
+
   get size(): number {
     return this.chunks.length;
   }

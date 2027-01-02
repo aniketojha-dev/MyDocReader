@@ -34,8 +34,8 @@ export interface Citation {
   section: string;
   pageNumber: number;
   chunkIndex: number;
-  /** Cosine similarity between question and passage, 0–100. */
-  relevance: number;
+  /** Cosine similarity between question and passage, 0–100; null when the passage was picked for a summary rather than ranked. */
+  relevance: number | null;
   excerpt: string;
 }
 

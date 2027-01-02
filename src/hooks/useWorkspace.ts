@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import type { ApiErrorBody, ChatMessage, ScoredChunk, StoredDocument } from "@/types";
 import { chunkDocument } from "@/lib/chunker";
-import { embeddingText, TOP_K } from "@/lib/retrievalConfig";
+import { SUMMARY_PASSAGES, TOP_K, embeddingText } from "@/lib/retrievalConfig";
+import { isSummaryQuestion, summaryContext } from "@/lib/summary";
 import { extractDocument, ExtractionError, validateFile } from "@/lib/documentProcessor";
 import { embedBatch, embedQuery, loadModel, onModelProgress } from "@/lib/embeddings";
 import { DEFAULT_MODEL, isAllowedModel } from "@/lib/models";
@@ -265,7 +266,12 @@ export function useWorkspace() {
       let scored: ScoredChunk[] = [];
 
       try {
-        scored = vectorStore.search(await embedQuery(question), TOP_K);
+        const hits = vectorStore.search(await embedQuery(question), TOP_K);
+        // Summary questions match no single passage, so they get passages
+        // spread across the documents instead of only the closest ones.
+        scored = isSummaryQuestion(question)
+          ? summaryContext(hits, [...vectorStore.all()], SUMMARY_PASSAGES)
+          : hits;
         if (scored.length === 0) {
           patchMessage(botId, {
             status: "done",
