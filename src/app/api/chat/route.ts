@@ -117,8 +117,11 @@ export async function POST(req: NextRequest) {
       if (req.signal.aborted) return new Response(null, { status: 499 });
       lastError =
         err instanceof ProviderError ? err : new ProviderError(String(err), provider.name, 0, true);
-      console.warn(`[chat] ${provider.name} failed (${lastError.status}): ${lastError.message}`);
-      if (!lastError.retryable) break;
+      // Keep going even on 4xx: the next entry may be another model or another
+      // provider with its own key, so one bad model id or key is not fatal.
+      console.warn(
+        `[chat] ${provider.name} (${provider.model}) failed (${lastError.status}): ${lastError.message}`
+      );
     }
   }
 
