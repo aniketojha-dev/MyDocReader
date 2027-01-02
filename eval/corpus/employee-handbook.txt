@@ -1,0 +1,61 @@
+Northwind Labs Employee Handbook
+
+Welcome to Northwind Labs
+
+This handbook explains how we work, what you can expect from the company, and what the company expects from you. It applies to all full-time and part-time employees in India and the United Kingdom. Contractors are covered by their own agreements and should speak to their engagement manager.
+
+If anything in this handbook conflicts with your employment contract, your contract takes precedence. The People Operations team reviews the handbook every January and announces changes on the internal wiki.
+
+Working Hours
+
+Our core collaboration hours are 11:00 to 16:00 in your local time zone. Outside those hours you may arrange your day as you like, as long as you work an average of 40 hours per week over a month. Overtime must be approved in advance by your manager and is compensated with time off in lieu rather than extra pay.
+
+Probation Period
+
+New employees complete a probation period of 90 days. During probation either side may end employment with one week of written notice. Your manager will hold a check-in at 30 days and a formal review before day 90; probation can be extended once, by up to 45 days, if goals have not yet been met.
+<<<page>>>
+Leave and Time Off
+
+Annual Leave
+
+Full-time employees receive 24 days of paid annual leave per calendar year, in addition to public holidays. Leave accrues monthly at two days per month. Up to five unused days may be carried into the next year; any remaining balance expires on 31 March.
+
+Please request leave of more than three consecutive days at least two weeks in advance through the HR portal. Shorter requests need only your manager's approval in the portal before the day starts.
+
+Sick Leave
+
+You may take up to 12 days of paid sick leave per year. For absences longer than three consecutive working days, a medical certificate from a registered practitioner is required. Sick leave does not carry over and is not paid out when you leave.
+
+Parental Leave
+
+Birthing parents receive 26 weeks of fully paid parental leave. Non-birthing parents, including adoptive parents, receive 12 weeks of fully paid leave, which may be taken at any time within the first year after the child arrives.
+<<<page>>>
+Remote Work
+
+Northwind is a remote-first company. You may work from any location within your country of employment. Working from another country for more than 30 days in a 12-month period requires written approval from People Operations, because it can create tax and immigration obligations for both you and the company.
+
+Home Office Allowance
+
+Each new employee receives a one-time home office allowance of 40,000 INR or 450 GBP, depending on your country of employment, to buy a desk, chair or other equipment. After the first year, you may claim an annual refresh of up to 10,000 INR or 120 GBP.
+
+Company Equipment
+
+The company provides a laptop, which remains company property. Laptops are replaced every three years, or sooner if a repair would cost more than half the price of a new device. Report a lost or stolen device to the IT helpdesk within 24 hours so it can be locked remotely.
+
+Expenses
+
+Business expenses are reimbursed when they are submitted with a receipt within 60 days of purchase. Meals during business travel are covered up to a daily limit of 3,000 INR or 45 GBP. Alcohol, fines and personal entertainment are never reimbursable. Reimbursements are paid with the next monthly salary.
+<<<page>>>
+Conduct and Security
+
+Code of Conduct
+
+We expect everyone to treat colleagues, customers and partners with respect. Harassment, discrimination and retaliation are not tolerated. Concerns can be raised with your manager, with People Operations, or anonymously through the Speak Up line, which is run by an independent provider.
+
+Information Security
+
+Use the company password manager for all work accounts and enable two-factor authentication everywhere it is offered. Customer data must never be copied to personal devices or personal cloud storage. Security incidents, including suspected phishing emails, should be reported to security@northwind.example straight away.
+
+Leaving Northwind
+
+After probation, the notice period is 60 days for both the employee and the company. Unused annual leave is paid out in your final salary, but sick leave is not. Company equipment must be returned within seven days of your last working day using the prepaid courier kit that IT will send you.

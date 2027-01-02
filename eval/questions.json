@@ -1,0 +1,515 @@
+{
+  "description": "Retrieval evaluation set for MyDocReader. Each answerable question names the document and an exact evidence phrase; a retrieved passage counts as a hit when it comes from that document and contains the phrase. 'lexical' questions reuse words from the evidence; 'paraphrase' questions ask the same thing in different words. Unanswerable questions have no answer in any document.",
+  "answerable": [
+    {
+      "id": "q01",
+      "doc": "employee-handbook.txt",
+      "question": "How many days of paid annual leave do full-time employees get?",
+      "evidence": "24 days of paid annual leave",
+      "type": "lexical"
+    },
+    {
+      "id": "q02",
+      "doc": "employee-handbook.txt",
+      "question": "Can I roll over vacation days I didn't use into next year?",
+      "evidence": "Up to five unused days may be carried into the next year",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q03",
+      "doc": "employee-handbook.txt",
+      "question": "When do I need a doctor's note for being ill?",
+      "evidence": "a medical certificate from a registered practitioner is required",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q04",
+      "doc": "employee-handbook.txt",
+      "question": "How long is maternity leave?",
+      "evidence": "Birthing parents receive 26 weeks",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q05",
+      "doc": "employee-handbook.txt",
+      "question": "How much paternity or adoption leave is offered?",
+      "evidence": "Non-birthing parents, including adoptive parents, receive 12 weeks",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q06",
+      "doc": "employee-handbook.txt",
+      "question": "What is the probation period for new employees?",
+      "evidence": "complete a probation period of 90 days",
+      "type": "lexical"
+    },
+    {
+      "id": "q07",
+      "doc": "employee-handbook.txt",
+      "question": "Can the probation period be extended?",
+      "evidence": "probation can be extended once, by up to 45 days",
+      "type": "lexical"
+    },
+    {
+      "id": "q08",
+      "doc": "employee-handbook.txt",
+      "question": "Can I work from abroad for a couple of months?",
+      "evidence": "Working from another country for more than 30 days",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q09",
+      "doc": "employee-handbook.txt",
+      "question": "How much money do I get to set up a desk and chair at home?",
+      "evidence": "one-time home office allowance of 40,000 INR or 450 GBP",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q10",
+      "doc": "employee-handbook.txt",
+      "question": "How often are laptops replaced?",
+      "evidence": "Laptops are replaced every three years",
+      "type": "lexical"
+    },
+    {
+      "id": "q11",
+      "doc": "employee-handbook.txt",
+      "question": "What should I do if my work computer gets stolen?",
+      "evidence": "Report a lost or stolen device to the IT helpdesk within 24 hours",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q12",
+      "doc": "employee-handbook.txt",
+      "question": "What is the deadline for submitting expense receipts?",
+      "evidence": "submitted with a receipt within 60 days of purchase",
+      "type": "lexical"
+    },
+    {
+      "id": "q13",
+      "doc": "employee-handbook.txt",
+      "question": "Will the company pay for drinks at a team dinner?",
+      "evidence": "Alcohol, fines and personal entertainment are never reimbursable",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q14",
+      "doc": "employee-handbook.txt",
+      "question": "How much notice do I have to give when I resign?",
+      "evidence": "the notice period is 60 days for both the employee and the company",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q15",
+      "doc": "employee-handbook.txt",
+      "question": "What are the core collaboration hours?",
+      "evidence": "core collaboration hours are 11:00 to 16:00",
+      "type": "lexical"
+    },
+    {
+      "id": "q16",
+      "doc": "employee-handbook.txt",
+      "question": "Is overtime paid?",
+      "evidence": "compensated with time off in lieu rather than extra pay",
+      "type": "lexical"
+    },
+    {
+      "id": "q17",
+      "doc": "employee-handbook.txt",
+      "question": "How can I report harassment anonymously?",
+      "evidence": "anonymously through the Speak Up line",
+      "type": "lexical"
+    },
+    {
+      "id": "q18",
+      "doc": "employee-handbook.txt",
+      "question": "Where should I forward a suspicious email?",
+      "evidence": "suspected phishing emails, should be reported to security@northwind.example",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q19",
+      "doc": "employee-handbook.txt",
+      "question": "Do I get paid for vacation days I haven't used when I quit?",
+      "evidence": "Unused annual leave is paid out in your final salary",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q20",
+      "doc": "apartment-lease.txt",
+      "question": "What is the monthly rent?",
+      "evidence": "The monthly rent is 32,000 INR",
+      "type": "lexical"
+    },
+    {
+      "id": "q21",
+      "doc": "apartment-lease.txt",
+      "question": "What is the late fee if rent is paid late?",
+      "evidence": "a late fee of 500 INR per day applies",
+      "type": "lexical"
+    },
+    {
+      "id": "q22",
+      "doc": "apartment-lease.txt",
+      "question": "How large is the security deposit?",
+      "evidence": "security deposit equal to three months of rent",
+      "type": "lexical"
+    },
+    {
+      "id": "q23",
+      "doc": "apartment-lease.txt",
+      "question": "When is the deposit returned after moving out?",
+      "evidence": "The deposit is returned within 30 days after the Tenant moves out",
+      "type": "lexical"
+    },
+    {
+      "id": "q24",
+      "doc": "apartment-lease.txt",
+      "question": "Is water included in the rent?",
+      "evidence": "Water charges and the society maintenance fee are included in the rent",
+      "type": "lexical"
+    },
+    {
+      "id": "q25",
+      "doc": "apartment-lease.txt",
+      "question": "Who fixes a leaking pipe in the flat?",
+      "evidence": "The Landlord is responsible for structural repairs, plumbing",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q26",
+      "doc": "apartment-lease.txt",
+      "question": "Do I have to replace light bulbs myself?",
+      "evidence": "such as replacing light bulbs or tap washers, are the Tenant's responsibility",
+      "type": "lexical"
+    },
+    {
+      "id": "q27",
+      "doc": "apartment-lease.txt",
+      "question": "Can the owner come into my home without telling me first?",
+      "evidence": "In an emergency such as fire or flooding, the Landlord may enter without notice",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q28",
+      "doc": "apartment-lease.txt",
+      "question": "Am I allowed to keep a dog?",
+      "evidence": "Cats and small dogs under 12 kg are permitted",
+      "type": "lexical"
+    },
+    {
+      "id": "q29",
+      "doc": "apartment-lease.txt",
+      "question": "Can I rent the place out on Airbnb?",
+      "evidence": "list it on short-stay platforms",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q30",
+      "doc": "apartment-lease.txt",
+      "question": "How long can a friend stay over?",
+      "evidence": "Guests may stay for up to 14 consecutive nights",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q31",
+      "doc": "apartment-lease.txt",
+      "question": "Can I paint the walls?",
+      "evidence": "The Tenant must not paint walls",
+      "type": "lexical"
+    },
+    {
+      "id": "q32",
+      "doc": "apartment-lease.txt",
+      "question": "What does it cost to break the lease before it ends?",
+      "evidence": "an early termination fee equal to one month of rent",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q33",
+      "doc": "apartment-lease.txt",
+      "question": "How much can the rent be increased at renewal?",
+      "evidence": "increased by no more than 5 percent at each renewal",
+      "type": "lexical"
+    },
+    {
+      "id": "q34",
+      "doc": "apartment-lease.txt",
+      "question": "How long is the lease term?",
+      "evidence": "fixed term of eleven months",
+      "type": "lexical"
+    },
+    {
+      "id": "q35",
+      "doc": "thermostat-manual.txt",
+      "question": "Can I use this thermostat with electric baseboard heaters?",
+      "evidence": "It is not compatible with high-voltage electric baseboard heaters",
+      "type": "lexical"
+    },
+    {
+      "id": "q36",
+      "doc": "thermostat-manual.txt",
+      "question": "My system has no C wire. What should I do?",
+      "evidence": "If your system has no C wire, install the Power Adapter Kit",
+      "type": "lexical"
+    },
+    {
+      "id": "q37",
+      "doc": "thermostat-manual.txt",
+      "question": "Why can't I see my 5 GHz Wi-Fi network?",
+      "evidence": "The T3 supports 2.4 GHz Wi-Fi networks only",
+      "type": "lexical"
+    },
+    {
+      "id": "q38",
+      "doc": "thermostat-manual.txt",
+      "question": "What does error E2 mean?",
+      "evidence": "Error E2 indicates the unit is not receiving power",
+      "type": "lexical"
+    },
+    {
+      "id": "q39",
+      "doc": "thermostat-manual.txt",
+      "question": "The screen is stuck. How do I reboot it?",
+      "evidence": "press and hold the side button for 10 seconds to restart the unit",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q40",
+      "doc": "thermostat-manual.txt",
+      "question": "How do I wipe the device back to its original state?",
+      "evidence": "To return the T3 to factory settings, hold the side button for 30 seconds",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q41",
+      "doc": "thermostat-manual.txt",
+      "question": "How much can Eco Mode save on energy bills?",
+      "evidence": "save between 8 and 12 percent on energy bills",
+      "type": "lexical"
+    },
+    {
+      "id": "q42",
+      "doc": "thermostat-manual.txt",
+      "question": "How long is the warranty?",
+      "evidence": "limited warranty of two years from the date of purchase",
+      "type": "lexical"
+    },
+    {
+      "id": "q43",
+      "doc": "thermostat-manual.txt",
+      "question": "Will my heating keep working during a blackout?",
+      "evidence": "the heating and cooling system will not run without mains power",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q44",
+      "doc": "thermostat-manual.txt",
+      "question": "What comes in the package?",
+      "evidence": "a wall plate, four screws with wall anchors",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q45",
+      "doc": "thermostat-manual.txt",
+      "question": "When is chat support available?",
+      "evidence": "Support is available by chat in the app from 8:00 to 22:00",
+      "type": "lexical"
+    },
+    {
+      "id": "q46",
+      "doc": "sleep-study.txt",
+      "question": "How many students participated in the study?",
+      "evidence": "Participants were 84 students aged 18 to 24",
+      "type": "lexical"
+    },
+    {
+      "id": "q47",
+      "doc": "sleep-study.txt",
+      "question": "How much better did the early sleepers remember the words?",
+      "evidence": "recalled 18 percent more word pairs",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q48",
+      "doc": "sleep-study.txt",
+      "question": "How was sleep measured?",
+      "evidence": "wrist-worn actigraphy devices",
+      "type": "lexical"
+    },
+    {
+      "id": "q49",
+      "doc": "sleep-study.txt",
+      "question": "What are the weaknesses of this research?",
+      "evidence": "The sample came from a single university and was relatively small",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q50",
+      "doc": "sleep-study.txt",
+      "question": "Was the difference statistically significant?",
+      "evidence": "a statistically significant difference (p = 0.003)",
+      "type": "lexical"
+    },
+    {
+      "id": "q51",
+      "doc": "sleep-study.txt",
+      "question": "What should researchers look into next?",
+      "evidence": "Future studies should test a wider age range",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q52",
+      "doc": "sleep-study.txt",
+      "question": "Did one group get more hours of rest than the other?",
+      "evidence": "Total sleep time averaged 7.1 hours in both groups",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q53",
+      "doc": "transit-annual-report.txt",
+      "question": "How many passengers did the metro carry in 2025?",
+      "evidence": "carried 212 million passengers in 2025",
+      "type": "lexical"
+    },
+    {
+      "id": "q54",
+      "doc": "transit-annual-report.txt",
+      "question": "Why did the Northgate extension open late?",
+      "evidence": "delays in the delivery of signalling equipment",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q55",
+      "doc": "transit-annual-report.txt",
+      "question": "How many people use the new Green Line extension each day?",
+      "evidence": "it was carrying 46,000 passengers on an average weekday",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q56",
+      "doc": "transit-annual-report.txt",
+      "question": "What was the on-time performance of trains?",
+      "evidence": "improved from 91.4 percent to 94.2 percent",
+      "type": "lexical"
+    },
+    {
+      "id": "q57",
+      "doc": "transit-annual-report.txt",
+      "question": "What do riders complain about most?",
+      "evidence": "crowding during the morning peak and the reliability of lifts and escalators",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q58",
+      "doc": "transit-annual-report.txt",
+      "question": "What share of running costs is covered by ticket sales?",
+      "evidence": "the share of operating costs paid by fares, improved to 58 percent",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q59",
+      "doc": "transit-annual-report.txt",
+      "question": "Is there a maximum I can be charged for travel in one day?",
+      "evidence": "never pay more than 7.00 in a single day",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q60",
+      "doc": "transit-annual-report.txt",
+      "question": "Do kids ride for free?",
+      "evidence": "children under 12 travel free with a paying adult",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q61",
+      "doc": "transit-annual-report.txt",
+      "question": "Did attacks on workers go down?",
+      "evidence": "reported assaults on staff fell by 12 percent",
+      "type": "paraphrase"
+    },
+    {
+      "id": "q62",
+      "doc": "transit-annual-report.txt",
+      "question": "When will the new Red Line trains be delivered?",
+      "evidence": "with the first deliveries expected in 2028",
+      "type": "lexical"
+    },
+    {
+      "id": "q63",
+      "doc": "transit-annual-report.txt",
+      "question": "When will the metro run on renewable electricity?",
+      "evidence": "run entirely on renewable electricity by 2030",
+      "type": "lexical"
+    },
+    {
+      "id": "q64",
+      "doc": "transit-annual-report.txt",
+      "question": "Why did operating costs go up?",
+      "evidence": "a new wage agreement with the drivers' union and higher electricity prices",
+      "type": "lexical"
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "u01",
+      "question": "What is the stock option vesting schedule?",
+      "kind": "in-domain"
+    },
+    {
+      "id": "u02",
+      "question": "How many bedrooms does the apartment have?",
+      "kind": "in-domain"
+    },
+    {
+      "id": "u03",
+      "question": "Does the thermostat work with Apple HomeKit?",
+      "kind": "in-domain"
+    },
+    {
+      "id": "u04",
+      "question": "Which agency funded the sleep study?",
+      "kind": "in-domain"
+    },
+    {
+      "id": "u05",
+      "question": "What is the office dress code?",
+      "kind": "in-domain"
+    },
+    {
+      "id": "u06",
+      "question": "Is there a swimming pool in the building?",
+      "kind": "in-domain"
+    },
+    {
+      "id": "u07",
+      "question": "How many buses does Riverton Metro operate?",
+      "kind": "in-domain"
+    },
+    {
+      "id": "u08",
+      "question": "What is the capital of Australia?",
+      "kind": "off-topic"
+    },
+    {
+      "id": "u09",
+      "question": "Who won the 2022 football World Cup?",
+      "kind": "off-topic"
+    },
+    {
+      "id": "u10",
+      "question": "How do I bake sourdough bread?",
+      "kind": "off-topic"
+    },
+    {
+      "id": "u11",
+      "question": "What is the recommended dose of melatonin?",
+      "kind": "off-topic"
+    },
+    {
+      "id": "u12",
+      "question": "Write a poem about the ocean.",
+      "kind": "off-topic"
+    }
+  ]
+}

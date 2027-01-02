@@ -2,29 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 @layer base {
   * {
-    @apply border-[#e5ded7];
+    @apply border-cream-line;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-[#f5f0eb] text-[#6b6560] antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-cream text-body text-ink antialiased;
+    /* Soft colour fields give the glass panels something to blur. */
+    background-image:
+      radial-gradient(40rem 30rem at 0% 0%, rgba(200, 208, 218, 0.55), transparent 60%),
+      radial-gradient(36rem 28rem at 100% 100%, rgba(231, 206, 185, 0.5), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-ink-strong;
   }
 
   ::selection {
-    @apply bg-[#e2e6ec] text-[#3d3833];
+    @apply bg-primary-200 text-ink-strong;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-cream;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  /* Frosted panel: the main container style. */
+  .glass {
+    background: rgba(250, 247, 243, 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    @apply border border-white/70 shadow-glass;
+  }
+
+  /* Raised neumorphic surface: cards, buttons. */
+  .neu {
+    @apply bg-cream shadow-neu;
+  }
+  .neu-sm {
+    @apply bg-cream shadow-neu-sm;
+  }
+
+  /* Pressed neumorphic well: inputs, drop zones. */
+  .neu-inset {
+    @apply bg-cream-muted shadow-neu-inset;
+  }
+
+  .brand-gradient {
+    @apply bg-gradient-to-br from-primary-500 to-accent-500;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(122, 115, 109, 0.35) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(122, 115, 109, 0.3);
+    border-radius: 9999px;
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
