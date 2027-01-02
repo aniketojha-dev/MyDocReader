@@ -128,6 +128,32 @@ describe("POST /api/chat", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("retries with OpenRouter's free router when a chosen model is withdrawn", async () => {
+    process.env.OPENROUTER_API_KEY = "or";
+    const sse = 'data: {"choices":[{"delta":{"content":"Routed [1]"}}]}\n\ndata: [DONE]\n\n';
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response("unavailable for free", { status: 404 }))
+      .mockResolvedValueOnce(new Response(sse, { status: 200 }));
+    const res = await call({ ...validBody(), model: "google/gemma-4-31b-it:free" });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe("Routed [1]");
+    const secondBody = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
+    expect(secondBody.model).toBe("openrouter/free");
+  });
+
+  it("falls back to Groq when the OpenRouter key is rejected", async () => {
+    process.env.OPENROUTER_API_KEY = "bad";
+    process.env.GROQ_API_KEY = "gq";
+    const sse = 'data: {"choices":[{"delta":{"content":"From Groq [1]"}}]}\n\ndata: [DONE]\n\n';
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response("invalid key", { status: 401 }))
+      .mockResolvedValueOnce(new Response(sse, { status: 200 }));
+    const res = await call(validBody());
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-provider")).toBe("groq");
+  });
+
   it("returns 503 with a friendly message when every provider is busy", async () => {
     process.env.OPENROUTER_API_KEY = "or";
     process.env.GROQ_API_KEY = "gq";

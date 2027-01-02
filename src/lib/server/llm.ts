@@ -1,4 +1,5 @@
 import "server-only";
+import { AUTO_FREE_MODEL } from "@/lib/models";
 
 export interface LlmMessage {
   role: "system" | "user" | "assistant";
@@ -32,26 +33,35 @@ export function isRetryableStatus(status: number): boolean {
   return status === 408 || status === 429 || status >= 500 || status === 404;
 }
 
+/** Groq's default model; override with GROQ_MODEL. See https://console.groq.com/docs/models */
+export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b";
+
+/**
+ * Providers to try, in order: the chosen OpenRouter model, then OpenRouter's
+ * free router (in case that model was withdrawn from the free tier), then Groq.
+ */
 export function configuredProviders(model: string): Provider[] {
   const providers: Provider[] = [];
   if (process.env.OPENROUTER_API_KEY) {
-    providers.push({
+    const openrouter = (id: string): Provider => ({
       name: "openrouter",
       url: "https://openrouter.ai/api/v1/chat/completions",
-      apiKey: process.env.OPENROUTER_API_KEY,
-      model,
+      apiKey: process.env.OPENROUTER_API_KEY!,
+      model: id,
       headers: {
         "HTTP-Referer": process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
         "X-Title": "MyDocReader",
       },
     });
+    providers.push(openrouter(model));
+    if (model !== AUTO_FREE_MODEL) providers.push(openrouter(AUTO_FREE_MODEL));
   }
   if (process.env.GROQ_API_KEY) {
     providers.push({
       name: "groq",
       url: "https://api.groq.com/openai/v1/chat/completions",
       apiKey: process.env.GROQ_API_KEY,
-      model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+      model: process.env.GROQ_MODEL || DEFAULT_GROQ_MODEL,
     });
   }
   return providers;
